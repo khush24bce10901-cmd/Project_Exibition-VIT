@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scribe ✨ - Handwriting Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="theme-switcher">
+        <input type="checkbox" id="theme-toggle">
+        <label for="theme-toggle" class="toggle-label"></label>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Scribe ✨</h1>
+            <p>Transform your plain text into personal handwriting.</p>
+        </header>
+
+        <main>
+            <div id="pages-container"></div>
+            
+            <div class="main-controls">
+                <div class="tooltip-container">
+                    <button id="add-page-btn" class="icon-btn">+</button>
+                    <span class="tooltip-text">Add Page</span>
+                </div>
+                <div class="mode-selector">
+                    <span class="mode-label">Basic</span>
+                    <label class="switch">
+                        <input type="checkbox" id="mode-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="mode-label">Advanced</span>
+                </div>
+                <button id="generate-btn">
+                    <span class="btn-text">Generate Document</span>
+                    <span class="spinner" style="display: none;"></span>
+                </button>
+            </div>
+        </main>
+        
+        <div id="output-area" class="output-area" style="display:none;">
+            <h2>Your Document is Ready</h2>
+            <div id="handwriting-output" class="handwriting-output"></div>
+            <div class="download-buttons">
+                <a href="#" id="download-png-btn" class="download-btn" download="handwriting.png">Download as PNG</a>
+                <a href="#" id="download-pdf-btn" class="download-btn" download="handwriting.pdf">Download as PDF</a>
+            </div>
+        </div>
+    </div>
+    
+    <template id="page-template">
+        <div class="page-editor">
+            <div class="page-header">
+                <h3 class="page-title">Page 1</h3>
+                <button class="remove-page-btn">&times;</button>
+            </div>
+            <textarea class="text-input" placeholder="Start writing on this page..."></textarea>
+            <div class="controls">
+                <div class="control-group">
+                    <label>Font Style</label>
+                    <select class="font-select">
+                        {% for font in fonts %}
+                            <option value="{{ font }}">{{ font.replace('.ttf', '').replace('-', ' ').title() }}</option>
+                        {% else %}
+                            <option disabled>No fonts found</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Ink Color</label>
+                    <select class="color-select">
+                        {% for color in colors %}
+                            <option value="{{ color }}">{{ color.title() }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Page Background</label>
+                    <select class="background-select">
+                        {% for bg in backgrounds %}
+                            <option value="{{ bg }}">{{ bg.replace('_', ' ').title() }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
